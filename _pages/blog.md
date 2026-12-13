@@ -70,7 +70,6 @@ pagination:
 <div class="row row-cols-{% if featured_posts.size <= 2 or is_even == 0 %}2{% else %}3{% endif %}">
 {% for post in featured_posts %}
 <div class="card-item col">
-<a href="{{ post.url | relative_url }}">
 <div class="card hoverable">
 <div class="row g-0">
 <div class="col-md-12">
@@ -78,8 +77,8 @@ pagination:
 <div class="float-right">
 <i class="fa-solid fa-thumbtack fa-xs"></i>
 </div>
-<h3 class="card-title text-lowercase">{{ post.title }}</h3>
-<p class="card-text">{{ post.description }}</p>
+<h3 class="card-title text-lowercase"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+<p class="card-text">{% include seminar_speaker.liquid name=post.description %}</p>
 
                     {% assign year = post.date | date: "%Y" %}
 
@@ -91,7 +90,6 @@ pagination:
                 </div>
               </div>
             </div>
-          </a>
         </div>
       {% endfor %}
       </div>
@@ -133,7 +131,7 @@ pagination:
           <a class="post-title" href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
         {% endif %}
       </h3>
-      <p>{{ post.description }}</p>
+      <p>{% include seminar_speaker.liquid name=post.description %}</p>
       <p class="post-meta">
         {{ post.date | date: '%B %d, %Y' }}
         {% if post.external_source %}

@@ -1,0 +1,6 @@
+{%- assign speaker_url = site.data.seminar_speakers[include.name] -%}
+{%- if speaker_url -%}
+  <a href="{{ speaker_url | escape }}">{{ include.name | escape }}</a>
+{%- else -%}
+  {{ include.name | escape }}
+{%- endif -%}

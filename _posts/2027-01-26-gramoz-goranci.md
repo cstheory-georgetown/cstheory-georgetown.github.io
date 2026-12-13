@@ -13,7 +13,7 @@ toc:
 
 ### Speaker
 
-Gramoz Goranci<br>
+{% include seminar_speaker.liquid name=page.description %}<br>
 January 26, 2027.
 
 ### Abstract
